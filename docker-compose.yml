@@ -1,0 +1,18 @@
+name: careerlink-frontend
+
+services:
+  frontend:
+    image: careerlink/careerlink-frontend:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: careerlink-frontend
+    ports:
+      - "80:80"
+    environment:
+      # Option 1 (Recommended): Nginx proxies /auth, /profile, /job, /application to your API Gateway
+      NGINX_PROXY_TARGET: http://api-gateway:2029
+      # Option 2 (Direct browser calls without proxy): set VITE_USE_PROXY=false and remove NGINX_PROXY_TARGET
+      VITE_API_GATEWAY_URL: http://localhost:2029
+      VITE_AUTH_SERVICE_URL: http://localhost:2029
+    restart: unless-stopped

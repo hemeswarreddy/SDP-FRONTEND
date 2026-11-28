@@ -85,6 +85,11 @@ export function extractApiError(error, fallback = 'An unexpected error occurred.
   if (data?.message) return data.message;
   if (data?.error) return data.error;
   if (error?.code === 'ERR_NETWORK' || error?.message === 'Network Error') {
+    const isHttpsPage =
+      typeof window !== 'undefined' && window.location?.protocol === 'https:';
+    if (isHttpsPage) {
+      return 'Unable to reach CareerLink API Gateway. Ensure VITE_API_GATEWAY_URL uses HTTPS (or configure Netlify proxy redirects in netlify.toml) and that CORS is enabled.';
+    }
     return 'Unable to reach CareerLink backend services. Please verify API Gateway (port 2029) and microservices are running.';
   }
   return error?.message || fallback;

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -71,6 +71,7 @@ export default function RecruiterApplicationsReviewPage() {
   const [updatingStatus, setUpdatingStatus] = useState('');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const attemptedProfileIdsRef = useRef(new Set());
 
   useEffect(() => {
     let active = true;
@@ -130,7 +131,8 @@ export default function RecruiterApplicationsReviewPage() {
   useEffect(() => {
     if (!selectedApplication) return;
     const pid = selectedApplication.profileId;
-    if (profilesById[pid]?.fullName) return;
+    if (profilesById[pid]?.fullName || attemptedProfileIdsRef.current.has(pid)) return;
+    attemptedProfileIdsRef.current.add(pid);
 
     let active = true;
     async function fetchCandidateProfile() {

@@ -1,11 +1,25 @@
-export const API_GATEWAY_URL =
-  import.meta.env.VITE_API_GATEWAY_URL || 'http://localhost:2029';
+const runtimeEnv = typeof window !== 'undefined' ? window.__ENV__ || {} : {};
 
-export const AUTH_SERVICE_URL =
-  import.meta.env.VITE_AUTH_SERVICE_URL || 'http://localhost:2029';
+function stripTrailingSlash(url) {
+  return String(url || '').replace(/\/+$/, '');
+}
 
-export const USE_DEV_PROXY =
-  import.meta.env.VITE_USE_PROXY !== 'false';
+export const API_GATEWAY_URL = stripTrailingSlash(
+  runtimeEnv.VITE_API_GATEWAY_URL ||
+    import.meta.env.VITE_API_GATEWAY_URL ||
+    'http://localhost:2029'
+);
+
+export const AUTH_SERVICE_URL = stripTrailingSlash(
+  runtimeEnv.VITE_AUTH_SERVICE_URL ||
+    import.meta.env.VITE_AUTH_SERVICE_URL ||
+    API_GATEWAY_URL
+);
+
+const rawUseProxy =
+  runtimeEnv.VITE_USE_PROXY ?? import.meta.env.VITE_USE_PROXY;
+
+export const USE_DEV_PROXY = rawUseProxy === 'true' || rawUseProxy === true;
 
 export const STORAGE_KEYS = {
   TOKEN: 'careerlink_token',

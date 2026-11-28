@@ -1,0 +1,47 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Optional API proxy rules for Netlify if your Spring Cloud API Gateway runs over HTTP
+# (avoids browser Mixed-Content and CORS blocks on https://*.netlify.app).
+# Replace YOUR_BACKEND_HOST:2029, uncomment these 4 blocks, and set VITE_USE_PROXY=true in Netlify:
+#
+# [[redirects]]
+#   from = "/auth/*"
+#   to = "http://YOUR_BACKEND_HOST:2029/auth/:splat"
+#   status = 200
+#   force = true
+#
+# [[redirects]]
+#   from = "/profile/*"
+#   to = "http://YOUR_BACKEND_HOST:2029/profile/:splat"
+#   status = 200
+#   force = true
+#
+# [[redirects]]
+#   from = "/job/*"
+#   to = "http://YOUR_BACKEND_HOST:2029/job/:splat"
+#   status = 200
+#   force = true
+#
+# [[redirects]]
+#   from = "/application/*"
+#   to = "http://YOUR_BACKEND_HOST:2029/application/:splat"
+#   status = 200
+#   force = true
+
+# SPA fallback so React Router paths work on direct load and browser refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/env.js"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
