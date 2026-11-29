@@ -6,25 +6,25 @@
 # (avoids HTTPS->HTTP mixed-content and browser CORS issues)
 [[redirects]]
   from = "/auth/*"
-  to = "http://ec2-18-222-63-85.us-east-2.compute.amazonaws.com:7001/auth/:splat"
+  to = "http://ec2-3-131-141-139.us-east-2.compute.amazonaws.com:7001/auth/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/profile/*"
-  to = "http://ec2-18-222-63-85.us-east-2.compute.amazonaws.com:7001/profile/:splat"
+  to = "http://ec2-3-131-141-139.us-east-2.compute.amazonaws.com:7001/profile/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/job/*"
-  to = "http://ec2-18-222-63-85.us-east-2.compute.amazonaws.com:7002/job/:splat"
+  to = "http://ec2-3-131-141-139.us-east-2.compute.amazonaws.com:7002/job/:splat"
   status = 200
   force = true
 
 [[redirects]]
   from = "/application/*"
-  to = "http://ec2-18-222-63-85.us-east-2.compute.amazonaws.com:7003/application/:splat"
+  to = "http://ec2-3-131-141-139.us-east-2.compute.amazonaws.com:7003/application/:splat"
   status = 200
   force = true
 
