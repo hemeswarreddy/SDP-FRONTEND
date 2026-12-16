@@ -166,7 +166,7 @@ export default function LandingPage() {
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-indigo-400/30 bg-indigo-500/10 px-3.5 py-1.5 text-xs font-semibold text-indigo-200">
               <Sparkles className="h-3.5 w-3.5 text-indigo-300" />
-              Enterprise Talent Acquisition Network
+              Enterprise Talent Acquisition
             </div>
 
             <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
