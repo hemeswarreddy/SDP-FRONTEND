@@ -2,7 +2,7 @@
   command = "npm run build"
   publish = "dist"
 
-# Proxy API requests server-side through Netlify to the AWS EC2 backend services
+# Proxy API requests server-side through Netlify to the AWS EC2 backend service
 # (avoids HTTPS->HTTP mixed-content and browser CORS issues)
 [[redirects]]
   from = "/auth/*"
